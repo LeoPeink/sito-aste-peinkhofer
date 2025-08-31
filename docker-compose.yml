@@ -1,0 +1,21 @@
+services:
+  app:
+    container_name: app_aste_peinkhofer
+    build: .
+    command: nodemon --watch /usr/src/app -e js app.js -L
+    ports:
+      - "3000:3000"
+    links:
+      - "mongo:mongo"    
+  mongo:
+    image: mongo:latest
+    container_name: mongo_aste
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./init.js:/docker-entrypoint-initdb.d/init.js:ro
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:

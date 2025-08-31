@@ -1,0 +1,68 @@
+<!-- BEGIN TEMPLATE -->
+
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <title>Home</title>
+    <meta
+      name="description"
+      content="Progetto per Programmazione Web 2025 - UniTS"
+    />
+    <meta name="author" content="Leo Peinkhofer - SM3201146" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bullframe.css@5/dist/css/bullframe-system-default.min.css">
+    <link rel="icon" href="https://portale.units.it/sites/default/files/favicon_5.ico"/>
+  </head>
+
+  <body>
+    <div class="bf-container">
+    
+
+    <script src="/js/navbar_generator.js" defer></script>
+        <script src="/js/insert_auction.js" type="module" defer></script>
+
+
+    <!--TITOLO-->
+    <header>
+      <h1><a href="/index.html">Leo's Classy Auctions</a></h1>
+    </header>
+
+    <nav id="mainNavbar">
+      <p id="navbarMessage">Caricamento barra di navigazione in corso...</p>
+    </nav>
+    <!--NAVBAR CENTRALE-->
+    <main>
+      <div class="form">
+        <p>Completa il form sottostante per inserire una nuova asta a DB</p>
+        <form method="post" action="/api/auctions">
+          <label for="title">Titolo:</label>
+          <input type="text" id="title" name="title" />
+          <label for="description">Descrizione:</label>
+          <input type="text" id="description" name="description" />
+          <label for="startingPrice">Prezzo di partenza:</label>  
+          <input
+            type="number"
+            id="startingPrice"
+            name="startingPrice"
+            step="0.01"
+            min="1"
+          />
+          <label for="endDate">Data di fine:</label>
+          <input type="datetime-local" id="endDate" name="endDate" />
+          <input type="hidden" id="ownerId" name="ownerId" value="" />   <!--TODO OWNERID-->
+          <input type="button" id="addAuction" value="Aggiungi Asta!" />
+          <p id="auctionResponse"></p>
+        </form>
+      </div>
+
+      <!--TODO Ask the DB for every auction from current user and put it here-->
+      <div class="auction_preview"></div>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 Leo Peinkhofer - SM3201146 - Programmazione Web [A. De Lorenzo]</p>
+    </footer>
+  </div>
+</body>
+</html>
